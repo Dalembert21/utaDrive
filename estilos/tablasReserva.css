@@ -1,0 +1,377 @@
+
+.table-container {
+    max-height: calc(100vh - 200px); 
+    overflow-y: auto;
+    margin: 0 2rem; 
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Tabla de reservas */
+.reservas-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+.reservas-table th,
+.reservas-table td {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.reservas-table th {
+    background-color: #f9b233;
+    color: white;
+    font-weight: bold;
+}
+
+.reservas-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.reservas-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Footer fijo */
+.site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 5px solid #f9b233;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+}
+
+
+.action-buttons {
+    display: flex;
+    flex-direction: column; /* Coloca los botones en una columna */
+    gap: 0.3rem; /* Reduce el espacio entre los botones */
+    justify-content: center; /* Centra verticalmente */
+    align-items: center; /* Centra horizontalmente */
+}
+
+.details-btn, .delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem; /* Reduce el espacio entre el ícono y el texto */
+    background-color: transparent;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.6rem; /* Reduce el tamaño del botón */
+    border-radius: 3px; /* Reduce el radio de borde */
+    font-size: 0.8rem; /* Reduce el tamaño del texto */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.details-btn {
+    background-color: #007bff; 
+}
+
+.details-btn:hover {
+    background-color: #0056b3; 
+    transform: scale(1.05);
+}
+
+.delete-btn {
+    background-color: #dc3545; 
+   
+}
+
+.delete-btn:hover {
+    background-color: #a71d2a; 
+    transform: scale(1.05);
+}
+
+
+.details-btn i, .delete-btn i {
+    font-size: 1rem; 
+}
+
+/* SOBRE NOSOTROS*/
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.about-us {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    gap: 20px;
+    opacity: 0; /* Inicia invisible */
+    animation: fadeIn 1.5s ease-out forwards; /* Aplica la animación */
+}
+
+.about-content {
+    flex: 1;
+    padding: 1rem;
+}
+
+.about-content h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.about-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.contact-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #f9b233;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
+.about-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+.mensaje-retraso {
+    color: red;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+
+#noReservasMessage {
+    background-color: #f8d7da; /* Color de fondo rojo claro */
+    color: #721c24; /* Color de texto rojo oscuro */
+    border: 1px solid #f5c6cb; /* Borde rojo claro */
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    display: none; /* Inicialmente oculto */
+}
+
+#noReservasMessage p {
+    margin: 0;
+}
+
+/*estilos modal
+
+/*modal para devoluciones*/
+
+/* General styles for the modal */
+.modal-Devolucion {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
+  }
+  
+  /* Content container */
+  .modal-Devolucion-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  /* Header styles */
+  .modal-Devolucion h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  
+  /* Form styles */
+  #formDevolucion label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+  }
+  
+  #formDevolucion input[type="text"],
+  #formDevolucion input[type="date"],
+  #formDevolucion input[type="radio"],
+  #formDevolucion input[type="checkbox"] {
+    margin-bottom: 15px;
+    width: calc(100% - 10px);
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  #formDevolucion input[type="text"]:read-only {
+    background-color: #f9f9f9;
+    color: #999;
+  }
+  
+  #formDevolucion fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+  }
+  
+  #formDevolucion legend {
+    font-weight: bold;
+    color: #444;
+  }
+  
+ /*modal para devoluciones*/
+
+/* Estilo general del modal */
+.modal-Devolucion {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1; /* Asegura que el modal esté encima del contenido */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Si el contenido es más grande que la pantalla */
+    background-color: rgba(0, 0, 0, 0.4); /* Fondo oscuro semitransparente */
+    padding-top: 60px; /* Espacio superior */
+}
+
+/* Estilo del contenido del modal */
+.modal-Devolucion-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Ajusta el ancho según sea necesario */
+    max-width: 600px; /* Ancho máximo */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo del botón de cerrar */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Estilo para el formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilo de los campos del formulario */
+input[type="text"],
+input[type="date"],
+input[type="checkbox"],
+input[type="radio"],
+select {
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Estilo para los botones del modal */
+.modal-Devolucion-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Estilo de los campos de selección (radio y checkbox) */
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+legend {
+    font-weight: bold;
+}
+
+/* Ajustes de estilo para los mensajes de error o advertencia */
+
+
+/* Estilo de los títulos */
+h2 {
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - UTA DRIVE</title>
+    <link rel="stylesheet" href="../estilos/estilos.css">
+    <link rel="stylesheet" href="../estilos/tablasReserva.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <a href="#">UTA DRIVE</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="listadoVehiculos.php">Vehículos</a></li>
+                <li><a href="sobreNosotros.html">Sobre Nosotros</a></li>
+                <li class="perfil-menu">
+                    <a href="#" id="perfilLink">Perfil</a>
+                    <ul class="submenu">
+                        <li><a href="../vista/login.html" id="login"><i class="fa-solid fa-user"></i> Iniciar Sesión</a></li>
+                        <li><a href="misReservas.html" id="misReservas" style="display: none;"><i class="fas fa-calendar-alt"></i> Mis Reservas</a></li>
+                        <li><a href="#" id="logout" style="display: none;"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-us">
+            <div class="about-content">
+                <h1>Nuestra Historia</h1>
+                <p>
+                    UTA DRIVE es una operadora innovadora de renta de vehículos, comprometida con brindar soluciones de transporte seguras, accesibles y confiables en el mercado ecuatoriano.
+                </p>
+                <p>
+                    Fundada con el propósito de combinar tecnología de punta con una administración eficiente, UTA DRIVE se ha consolidado como una opción líder para quienes buscan calidad y excelencia en el servicio.
+                </p>
+                <p>
+                    A lo largo de nuestra trayectoria, nos hemos destacado por ofrecer una experiencia al cliente excepcional, adaptándonos a las necesidades cambiantes del mercado y garantizando los mejores precios para nuestros usuarios.
+                </p>
+                <p>
+                    En UTA DRIVE, nuestra misión es facilitar la movilidad de nuestros clientes, promoviendo confianza, comodidad y satisfacción en cada uno de nuestros servicios.
+                </p>
+                <a href="listadoVehiculos.php" class="contact-link">Alquilar Vehículos &raquo;</a>
+            </div>
+            <div class="about-image-container">
+                <img src="../Imagenes/logos.png" alt="Imagen histórica" class="about-image">
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            var nombreUsuario = localStorage.getItem('nombreUsuario');
+            var loginLink = document.getElementById('login');
+            var misReservasLink = document.getElementById('misReservas');
+            var logoutLink = document.getElementById('logout');
+
+
+
+            if (nombreUsuario) {
+                misReservasLink.style.display = 'inline';
+                logoutLink.style.display = 'inline';
+                loginLink.style.display = 'none';
+
+                var perfilMenu = document.querySelector('.perfil-menu > a');
+                perfilMenu.innerText = nombreUsuario;
+
+                if (window.location.pathname === '/vista/login.html') {
+            window.location.href = '/index.html'; // Redirigir a la página principal
+        }
+            } else {
+        loginLink.style.display = 'inline';
+        misReservasLink.style.display = 'none';
+        logoutLink.style.display = 'none';
+        
+      
+    }
+
+      // Prevenir que el usuario regrese a la página de login
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function () {
+            window.history.pushState(null, null, window.location.href);
+        };
+    }
+
+    document.getElementById('logout').addEventListener('click', function () {
+            localStorage.removeItem('nombreUsuario');
+            localStorage.removeItem('idUsuario');
+            window.location.replace('index.html');
+
+            
+        });
+        });
+    </script>
+
+    <footer class="site-footer">
+        <p>&copy; 2024 UTA DRIVE. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

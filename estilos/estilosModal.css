@@ -1,0 +1,123 @@
+
+/* Estilo general del modal */
+.modal-Devolucion {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1; /* Asegura que el modal esté encima del contenido */
+    left: 0;
+    top: 0;
+    width: 100%;
+    
+    height: 100%;
+    overflow: auto; /* Si el contenido es más grande que la pantalla */
+    background-color: rgba(0, 0, 0, 0.4); /* Fondo oscuro semitransparente */
+    padding-top: 60px; /* Espacio superior */
+}
+
+/* Estilo del contenido del modal */
+/* Estilo del contenido del modal */
+.modal-Devolucion-content {
+    background-color: #fff;
+    margin: -3% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Ajusta el ancho según sea necesario */
+    max-width: 600px; /* Ancho máximo */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-height: 80vh; /* Altura máxima del modal */
+    overflow-y: auto; /* Habilitar desplazamiento vertical */
+}
+
+/* Ajustar el margen superior del título */
+h2.registrarDevo {
+    margin-top: -10px; /* Elimina el margen superior predeterminado */
+    padding-top: 5px; /* Opcional: Ajusta el relleno superior si es necesario */
+}
+
+.modal-Devolucion-content h2 {
+    margin-top: 0;
+    padding-top: 5px;
+}
+
+
+/* Botón de cierre */
+.close-btn {
+    position: relative; /* Posiciona el botón respecto al contenedor del modal */
+    top: -20px; /* Ajusta la distancia desde la parte superior */
+    right:  20px; /* Ajusta la distancia desde la parte derecha */
+    color: #d70707;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: rgb(205, 17, 17);
+    text-decoration: none;
+}
+
+
+/* Estilo para el formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilo de los campos del formulario */
+input[type="text"],
+input[type="date"],
+input[type="checkbox"],
+input[type="radio"],
+select {
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Estilo para los botones del modal */
+.modal-Devolucion-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Estilo de los campos de selección (radio y checkbox) */
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+legend {
+    font-weight: bold;
+}
+
+
+
+/* Estilo de los títulos */
+h2 {
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}

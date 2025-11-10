@@ -1,0 +1,175 @@
+
+/* Contenido principal */
+.title-container {
+    background-color: #f8f8f8;
+    padding: 0px;
+    text-align: center;
+    
+}
+
+.title-container h2 {
+    font-size: 28px;
+    color: #333;
+}
+
+/* Contenedor principal para las tres columnas */
+.reserva-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* Tres columnas iguales */
+    gap: 20px; /* Espacio entre columnas */
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para cada columna */
+.columna {
+    padding: 10px;
+}
+
+/* Imagen columna */
+.imagen-columna {
+    text-align: center;
+}
+
+.imagen-vehiculo {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Detalles columna */
+.detalles-columna h3 {
+    font-size: 22px;
+    margin-top: 0;
+    color: #444;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.detalles-columna p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.detalles-columna p strong {
+    color: #333;
+}
+
+
+.confirmar-reserva-container {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.confirmar-reserva-btn,
+.cancelar-reserva-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    margin-top: 0px;
+    margin:0px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.confirmar-reserva-btn {
+    background-color: #4CAF50; /* Verde para confirmar */
+    color: white;
+}
+
+.cancelar-reserva-btn {
+  
+    background-color: #f44336; /* Rojo para cancelar */
+    color: white;
+}
+
+.confirmar-reserva-btn:hover {
+    background-color: #45a049;
+}
+
+.cancelar-reserva-btn:hover {
+    background-color: #e53935;
+}
+
+.dias-reserva {
+    font-size: 16px;
+    color: #010000;
+    line-height: 1.6;
+}
+
+/* Estilo para el contenedor del formulario de pago */
+.pago-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px; 
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para los inputs del formulario de pago */
+#form-pago input {
+    width: 100%; /* Asegura que los inputs ocupen el 100% del ancho disponible */
+    padding: 10px; /* Espaciado interno para los inputs */
+    margin-bottom: 15px; /* Espaciado entre los inputs */
+    border: 1px solid #ccc; /* Borde gris claro */
+    border-radius: 5px; /* Bordes redondeados */
+    box-sizing: border-box; /* Asegura que el padding no afecte el tamaño total */
+}
+
+/* Estilo adicional para los inputs de tipo 'month' y 'text' */
+#expiry-date, #card-number, #cvv {
+    width: 100%; 
+}
+.columna-formulario {
+    padding: 10px;
+}
+
+#form-pago label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+#form-pago input[type="text"],
+#form-pago input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+
+.columna-imagen {
+    text-align: center;
+}
+
+
+.imagen-tarjeta {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#form-pago label {
+    font-weight: bold;
+    color: #010000;
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Alquileres</title>
+    <link rel="stylesheet" href="../estilos/estilosAdmin.css" />
+    <link rel="stylesheet" href="../estilos/estilosModal.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body class="body-section">
+    <header class="header-section">
+        <div class="header-left">
+            <h1>
+                <img src="../Imagenes/iconoAuto.png" alt="Icono Carro" class="icono-carro" />
+                UTA DRIVE - ADMIN
+            </h1>
+        </div>
+        <nav class="header-right">
+            <ul>
+                <li><a href="administrador.html">Dashboard</a></li>
+                <li><a href="gestionEmpleados.html">Usuarios</a></li>
+                <li><a href="gestionVehiculos.html">Vehículos</a></li>
+                <li><a href="gestionAlquileres.html">Alquileres</a></li>
+                <li><a href="#">Reportes</a></li>
+                <li class="dropdown">
+                    <a href="#" id="profileName">Perfil</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-section">
+        <h2 class="gestionAlquileres">Gestión de Alquileres</h2>
+        <table id="tabla-reservas" border="1">
+            <thead>
+                <tr>
+                    <th>Cédula</th>
+                    <th>Cliente</th>
+                    
+                    <th>Correo</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Precio Total</th>
+                    <th>Estado Reserva</th>
+                    <th>Estado Pago</th>
+                    <th>Acciones</th>
+                    <th>Devolución</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Filas dinámicas cargadas por AJAX -->
+            </tbody>
+        </table>
+    </main>
+   
+    <div id="modal-Devolucion" class="modal-Devolucion">
+        <div class="modal-Devolucion-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="registrarDevo">Registrar Devolución</h2>
+    
+            <form id="form-Devolucion">
+                <!-- Información General -->
+                <label for="numeroReserva-Devolucion">Número de Reserva:</label>
+                <input type="number" id="numeroReserva-Devolucion" name="numeroReserva-Devolucion" readonly required>
+                
+                <label for="fechaDevolucion">Fecha de Devolución:</label>
+                <input type="date" id="fechaDevolucion-Devolucion" name="fechaDevolucion-Devolucion" value="" min="" required />
+                
+                <!-- Estado del Vehículo -->
+                <fieldset>
+                  <legend>Estado del Tanque de Combustible:</legend>
+                  <input type="radio" id="tanqueCompleto-Devolucion" name="tanque-Devolucion" value="0" required>
+                  <label for="tanqueCompleto-Devolucion">Completo</label><br>
+                  <input type="radio" id="tanqueMedio-Devolucion" name="tanque-Devolucion" value="20" required>
+                  <label for="tanqueMedio-Devolucion">Medio lleno (+$20)</label><br>
+                  <input type="radio" id="tanqueVacio-Devolucion" name="tanque-Devolucion" value="40" required>
+                  <label for="tanqueVacio-Devolucion">Vacío (+$40)</label>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Estado de Limpieza:</legend>
+                    <input type="radio" id="limpio-Devolucion" name="limpieza-Devolucion" value="0" required>
+                    <label for="limpio-Devolucion">Limpio</label><br>
+                    <input type="radio" id="sucio-Devolucion" name="limpieza-Devolucion" value="20" required>
+                    <label for="sucio-Devolucion">Sucio (+$20)</label>
+                  </fieldset>
+                  
+                
+                <fieldset>
+                  <legend>Daños en el Vehículo:</legend>
+                  <input type="radio" id="sinDanios-Devolucion" name="danios-Devolucion" value="0" required>
+                  <label for="sinDanios-Devolucion">Sin Daños</label><br>
+                  <input type="radio" id="daniosMenores-Devolucion" name="danios-Devolucion" value="100" required>
+                  <label for="daniosMenores-Devolucion">Daños Menores (+$100)</label><br>
+                  <input type="radio" id="daniosGraves-Devolucion" name="danios-Devolucion" value="200" required>
+                  <label for="daniosGraves-Devolucion">Daños Graves (+$200)</label>
+                </fieldset>
+    
+                <label for="cargosAdicionalesRetraso-Devolucion">Cargos Adicionales por días de Retraso:</label>
+                <input type="text" id="cargosAdicionalesRetraso-Devolucion" name="cargosAdicionalesRetraso-Devolucion" readonly required>
+                
+                <!-- Cargos Adicionales -->
+                <label for="cargosAdicionales-Devolucion">Cargos Adicionales:</label>
+                <input type="text" id="cargosAdicionales-Devolucion" name="cargosAdicionales-Devolucion" readonly value="$0" required>
+                
+                <!-- Total a Pagar -->
+                <label for="totalPagar-Devolucion">Total a Pagar:</label>
+                <input type="text" id="totalPagar-Devolucion" name="totalPagar-Devolucion" readonly value="$0" required>
+                
+                <label for="observacionDevolucion">Observaciones</label>
+                <input type="text" id="observacionDevolucion" name="observacionDevolucion" required>
+    
+                <label for="estadoDevolucion">Estado de Devolución:</label>
+                <select id="estadoDevolucion" name="estadoDevolucion" required>
+                  <option value="Por Cancelar">Por Cancelar</option>
+                  <option value="Procesado">Procesado</option>
+                </select>
+    
+                <!-- Botones -->
+                <div class="modal-Devolucion-buttons">
+                  <button type="submit">Registrar Devolución</button>
+                  <button type="button" onclick="cerrarModalDevolucion()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+       
+    <footer class="footer-section">
+        <p>&copy; 2024 UTA DRIVE. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+       $(document).ready(function () {
+        let costoAdicional = 0;
+    const fechaActual = new Date();
+    const anio = fechaActual.getFullYear();
+    const mes = String(fechaActual.getMonth() + 1).padStart(2, '0');
+    const dia = String(fechaActual.getDate()).padStart(2, '0');
+    const fechaFormateada = `${anio}-${mes}-${dia}`;
+    $('#fechaDevolucion-Devolucion').attr('min', fechaFormateada);
+    cargarReservas();
+    function cargarReservas() {
+        $.ajax({
+            url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=obtener',
+            method: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                let filas = '';
+                data.forEach(function (reserva) {
+                    const fechaFin = new Date(reserva.fecha_fin);
+                    const fechaActual = new Date();
+                    let mensajeRetraso = '';
+                    let diasRetraso = 0;
+                    
+                    if (fechaFin < fechaActual && reserva.estado_reserva ==='Confirmada') {
+                        diasRetraso = Math.floor((fechaActual - fechaFin) / (1000 * 60 * 60 * 24));
+                        costoAdicional = diasRetraso * reserva.precio_vehiculo;
+                        mensajeRetraso = `
+                            <p style="color: red; font-weight: bold; font-size: 12px;">
+                                ¡Retraso de ${diasRetraso} día(s)!. Costo adicional: $${costoAdicional.toFixed(2)}
+                            </p>
+                        `;
+                    }
+                    let opcionesEstadoPago = '';
+                    const estadosPago = [
+                        { estado: 'Pendiente', valor: 1 },
+                        { estado: 'Completado', valor: 2 },
+                        { estado: 'Fallido', valor: 3 }
+                    ];
+                    estadosPago.forEach(function (estado) {
+                        opcionesEstadoPago += `<option value="${estado.valor}" ${reserva.id_estado_pago === estado.valor ? 'selected' : ''}>${estado.estado}</option>`;
+                    });
+
+                    filas += `
+                        <tr>
+                            <td>${reserva.cedula_reservante}</td>
+                            <td>${reserva.nombre_reservante}</td>
+                            <td>${reserva.correo_reservante}</td>
+                            
+                            <td>${reserva.fecha_inicio}</td>
+                            <td>${reserva.fecha_fin}</td>
+                            <td>${reserva.precio_total}</td>
+                            <td>
+                                <select class="estado-reserva" data-id="${reserva.id_reserva}" data-tipo="reserva">
+                                    <option value="Pendiente" ${reserva.estado_reserva === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                                    <option value="Confirmada" ${reserva.estado_reserva === 'Confirmada' ? 'selected' : ''}>Confirmada</option>
+                                    <option value="Cancelada" ${reserva.estado_reserva === 'Cancelada' ? 'selected' : ''}>Cancelada</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select class="estado-pago" data-id="${reserva.id_reserva}" data-tipo="pago" data-estado-pago="${reserva.id_estado_pago}">
+                                    ${opcionesEstadoPago}
+                                </select>
+                            </td>
+                            <td>
+                                ${mensajeRetraso}
+                                <button class="actualizar" data-id="${reserva.id_reserva}">Actualizar</button>
+                                <button class="eliminar" data-id="${reserva.id_reserva}">Eliminar</button>
+                            </td>
+                             <td>
+                                  <button class="devolucion" data-id="${reserva.id_reserva}">Devolución</button>
+                            </td>
+                            
+                        </tr>
+                    `;
+                });
+                $('#tabla-reservas tbody').html(filas);
+            },
+            error: function () {
+                alert('Error al cargar las reservas.');
+            }
+        });
+    }
+    $(document).on('click', '.devolucion', function() {
+    const idReserva = $(this).data('id');
+    const fila = $(this).closest('tr'); // Obtener la fila correspondiente
+    const diasRetraso = parseInt(fila.find('p').text().match(/(\d+)\s*día\(s\)/)?.[1] || 0);
+    
+    if (!idReserva) {
+        alert("no se encontro el id de la reserva");
+        return;
+    }
+
+    // Rellenar los campos del modal
+    
+    $('#numeroReserva-Devolucion').val(idReserva);
+    $('#cargosAdicionalesRetraso-Devolucion').val(`$${costoAdicional.toFixed(2)}`);
+
+    // Abrir el modal
+    $('#modal-Devolucion').show();
+});
+
+function cerrarModalDevolucion() {
+    $('#modal-Devolucion').css('display', 'none');
+}
+$(window).on('click', function(event) {
+    if ($(event.target).is('#modal-Devolucion')) {
+        cerrarModalDevolucion();
+    }
+});
+ $(".close-btn").on("click", function () {
+        $("#modal-Devolucion").hide();
+    });
+    $(document).on('click', '.eliminar', function() {
+        const id_reserva = $(this).data('id');
+        const confirmacion = confirm("¿Estás seguro de que quieres eliminar esta reserva?");
+        
+        if (confirmacion) {
+            $.ajax({
+                url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=eliminar',
+                method: 'POST',
+                data: { id_reserva: id_reserva },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.success) {
+                        alert('Reserva eliminada correctamente.');
+                        cargarReservas(); 
+                    } else {
+                        alert('Error al eliminar la reserva.');
+                    }
+                },
+                error: function () {
+                    alert('Error en la petición AJAX.');
+                }
+            });
+        }
+    });
+    
+    $('#form-Devolucion').on('submit', function (e) {
+    e.preventDefault(); 
+
+    const numeroReserva = parseInt($('#numeroReserva-Devolucion').val(), 10);
+    const tanque = parseInt($('input[name="tanque-Devolucion"]:checked').val());
+    const limpieza = parseInt($('input[name="limpieza-Devolucion"]:checked').val());
+    const danios = parseInt($('input[name="danios-Devolucion"]:checked').val());
+
+    const formData = {
+    id_reserva: numeroReserva,  // Cambié 'numeroReserva' por 'id_reserva'
+    fecha_devolucion: $('#fechaDevolucion-Devolucion').val(),
+    estado_tanque: tanque,
+    estado_limpieza: limpieza,
+    estado_danio: danios,
+    cargos_adicionales_retraso: parseFloat($('#cargosAdicionalesRetraso-Devolucion').val().replace('$', '').replace(',', '')),
+    cargos_adicionales: parseFloat($('#cargosAdicionales-Devolucion').val().replace('$', '').replace(',', '')),
+    total_pagar: parseFloat($('#totalPagar-Devolucion').val().replace('$', '').replace(',', '')),
+    observaciones: $('#observacionDevolucion').val(),
+    estado_devolucion: $('#estadoDevolucion').val(),
+};
+
+    // Verifica los datos que se van a enviar
+    console.log('Datos enviados:', formData);
+
+    $.ajax({
+        url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=devolucion',
+        method: 'POST',
+        dataType: 'json',
+        data: formData, // Asegúrate de enviar los datos aquí
+        success: function (response) {
+            console.log(response);
+            if (response.success) {
+                alert('Devolución registrada correctamente.');
+                cargarReservas(); // Recargar las reservas después de registrar la devolución
+                cerrarModalDevolucion(); // Cerrar el modal
+            } else {
+                alert('Error al registrar la devolución.');
+            }
+        },
+        error: function () {
+            alert('Error en la petición AJAX.');
+        }
+    });
+});
+
+$(document).ready(function () {
+        const rolUsuario = localStorage.getItem('rolUsuario'); // Obtener el rol del usuario desde el localStorage
+
+        if (rolUsuario !== 'Administrador') {
+            // Ocultar la opción "Usuarios" si el rol no es Administrador
+            $('nav ul li a[href="gestionEmpleados.html"]').parent().hide();
+        }
+    });
+    const nombreUsuario = localStorage.getItem('nombreUsuario');
+
+// Si no hay nombre de usuario, redirigir al index.html
+if (!nombreUsuario) {
+    window.location.href = 'index.html';
+} else {
+    // Si hay nombre de usuario, mostrarlo en el perfil
+    document.getElementById('profileName').textContent = nombreUsuario;
+}
+
+      // Manejar el cierre de sesión
+      document.getElementById('logout').addEventListener('click', function () {
+        // Limpiar todo el almacenamiento local
+        localStorage.clear();
+        // Redirigir al index.html
+        window.location.href = 'index.html';
+    });
+
+    function calcularCargosAdicionales() {
+        let totalCargos = 0;
+
+        // Sumar el costo del tanque de combustible seleccionado
+        const tanqueSeleccionado = $('input[name="tanque-Devolucion"]:checked').val();
+        if (tanqueSeleccionado) {
+            totalCargos += parseFloat(tanqueSeleccionado);
+        }
+
+        // Sumar el costo de limpieza seleccionado
+        $('input[name="limpieza-Devolucion"]:checked').each(function () {
+            totalCargos += parseFloat($(this).val());
+        });
+
+        // Sumar el costo de daños seleccionados
+        const daniosSeleccionados = $('input[name="danios-Devolucion"]:checked').val();
+        if (daniosSeleccionados) {
+            totalCargos += parseFloat(daniosSeleccionados);
+        }
+
+        // Actualizar el campo de Cargos Adicionales
+        $('#cargosAdicionales-Devolucion').val(`$${totalCargos.toFixed(2)}`);
+        
+        // Opcional: Actualizar el total a pagar (puedes incluir otros costos aquí)
+        const cargosRetraso = parseFloat($('#cargosAdicionalesRetraso-Devolucion').val()) || 0;
+        const totalPagar = totalCargos +costoAdicional;
+        $('#totalPagar-Devolucion').val(`$${totalPagar.toFixed(2)}`);
+    }
+
+    // Detectar cambios en los inputs y recalcular
+    $('input[name="tanque-Devolucion"], input[name="limpieza-Devolucion"], input[name="danios-Devolucion"]').on('change', calcularCargosAdicionales);
+    $(document).on('click', '.actualizar', function() {
+        const id_reserva = $(this).data('id');
+        const estado_reserva = $(this).closest('tr').find('.estado-reserva').val();
+        const estado_pago = $(this).closest('tr').find('.estado-pago').val();
+        const data = { id_reserva: id_reserva };
+        if (estado_reserva) {
+            data.nuevo_estado_reserva = estado_reserva;
+        }
+        if (estado_pago) {
+            data.nuevo_estado_pago = estado_pago;
+        }
+        if (estado_reserva || estado_pago) {
+          
+
+            $.ajax({
+                url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=actualizar',
+                method: 'POST',
+                data: data,
+                dataType: 'json',
+                success: function (response) {
+                    console.log("Respuesta del servidor:", response); // Verificar la respuesta del servidor
+                    if (response.success) {
+                        alert('Reserva actualizada correctamente.');
+                        cargarReservas(); // Recargar la tabla con las reservas actualizadas
+                    } else {
+                        alert('Error al actualizar la reserva.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error en la petición AJAX:", status, error);
+                    console.error("Detalles:", xhr.responseText);
+                    alert('Error en la comunicación con el servidor.');
+                }
+            });
+        } else {
+            alert('Por favor, seleccione un estado válido para al menos un campo.');
+        }
+    });
+});
+    </script>
+</body>
+</html>

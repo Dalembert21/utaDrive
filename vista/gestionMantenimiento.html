@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Gestión de Vehículos</title>
+    <link rel="stylesheet" href="../estilos/estilosVehiculos.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header-section">
+        <div class="header-left">
+            <h1>
+                <img src="../Imagenes/iconoAuto.png" alt="Icono Carro" class="icono-carro" />
+                UTA DRIVE - ADMIN
+            </h1>
+        </div>
+        <nav class="header-right">
+            <ul>
+                <li><a href="administrador.html">Dashboard</a></li>
+                <li><a href="gestionEmpleados.html">Usuarios</a></li>
+                <li><a href="gestionVehiculos.html">Vehículos</a></li>
+                <li><a href="gestionMantenimiento.html">Mantenimiento</a></li>
+                <li><a href="gestionAlquileres.html">Alquileres</a></li>
+                <li><a href="#">Reportes</a></li>
+                <li class="dropdown">
+                    <a href="#" id="profileName">Perfil</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <h2 class="vehiculosMantenimiento">Vehículos en Mantenimiento</h2>
+    <div id="modalMantenimiento" class="modal">
+        <div class="modal-content">
+            <span id="closeModalBtn" class="close-btn">&times;</span>
+            <h2 id="segundoTitulo">Registro de Mantenimiento</h2>
+            <form id="mantenimientoForm">
+                <div class="form-grid">
+                    <!-- Información básica -->
+                    <div class="form-group">
+                        <label for="matriculaVehiculo">Matrícula del Vehículo:</label>
+                        <input type="text" id="matriculaVehiculo" name="matriculaVehiculo" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="kilometrajeActual">Kilometraje Actual:</label>
+                        <input type="number" id="kilometrajeActual" name="kilometrajeActual" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaIngreso">Fecha de Ingreso:</label>
+                        <input type="date" id="fechaIngreso" name="fechaIngreso" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="costoEstimado">Costo del Mantenimiento:</label>
+                        <input type="number" id="costoEstimado" name="costoEstimado" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tallerResponsable">Taller Responsable:</label>
+                        <select id="tallerResponsable" name="tallerResponsable" required>
+                            <!-- Opciones dinámicas -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaFinalizacion">Fecha de Finalización Estimada:</label>
+                        <input type="date" id="fechaFinalizacion" name="fechaFinalizacion" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcionMantenimiento">Descripción del Mantenimiento:</label>
+                        <textarea id="descripcionMantenimiento" name="descripcionMantenimiento" rows="4" required></textarea>
+                    </div>
+    
+                    <div class="form-groupM">
+                        <label>Mantenimiento Básico:</label>
+                        <div>
+                            <input type="checkbox" id="lavado" name="mantenimientoBasico" value="lavado">
+                            <label for="lavado">Lavado de Auto</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="encerado" name="mantenimientoBasico" value="encerado">
+                            <label for="encerado">Encerado</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="cambioAceite" name="mantenimientoBasico" value="cambioAceite">
+                            <label for="cambioAceite">Cambio de Aceite</label>
+                        </div>
+                    </div>
+                    <div class="form-groupM">
+                        <label>Revisión Adicional:</label>
+                        <div>
+                            <input type="checkbox" id="frenos" name="revisionAdicional" value="frenos">
+                            <label for="frenos">Revisión de Frenos</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="neumaticos" name="revisionAdicional" value="neumaticos">
+                            <label for="neumaticos">Revisión de Neumáticos</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="suspension" name="revisionAdicional" value="suspension">
+                            <label for="suspension">Revisión de Suspensión</label>
+                        </div>
+                    </div>
+                    
+                </div>
+                <button type="submit" id="guardarMantenimiento">Guardar Mantenimiento</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="vehiculos-container">
+        <!-- Aquí se mostrarán los vehículos registrados como tarjetas -->
+    </div>
+    <footer class="footer-section">
+        <p>&copy; 2024 UTA DRIVE. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+       $(document).ready(function () {
+        const fechaIngreso = document.getElementById("fechaIngreso");
+        const fechaFinalizacion = document.getElementById("fechaFinalizacion");
+        function obtenerFechaActual() {
+            const hoy = new Date();
+            const year = hoy.getFullYear();
+            const month = String(hoy.getMonth() + 1).padStart(2, "0");
+            const day = String(hoy.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+        fechaIngreso.min = obtenerFechaActual();
+        fechaFinalizacion.disabled = true;
+        fechaIngreso.addEventListener("change", function () {
+            if (fechaIngreso.value) {
+                fechaFinalizacion.disabled = false;
+                fechaFinalizacion.min = fechaIngreso.value; 
+            } else {
+                fechaFinalizacion.disabled = true;
+                fechaFinalizacion.value = ""; 
+            }
+        });
+    $('#openModalBtn').click(function () {
+        $('#modal').fadeIn();
+    $('#vehicleForm')[0].reset(); // Limpiar el formulario
+    $('#guardarVehicle').text('Guardar Vehículo'); // Cambiar el texto del botón
+    $('#vehicleForm').data('accion', 'crear'); // Establecer acción como crear
+    $('#vehicleForm').removeData('id'); // Limpiar cualquier ID almacenado
+    $('#matriculaVehiculo').prop('readonly', false); // Habilitar matrícula
+  
+    });
+    
+    $('#closeModalBtn').click(function () {
+        $('#modalMantenimiento').fadeOut();
+    });  
+    $(document).ready(function () {
+    // Al escribir en el campo de color, aplicar formato
+    $('#descripcionMantenimiento').on('input', function () {
+        var color = $(this).val();
+        // Convertir el texto para que cada palabra inicie con mayúscula y el resto en minúscula
+        var formattedColor = color.replace(/\b\w/g, function (char) {
+            return char.toUpperCase();
+        }).replace(/\B\w/g, function (char) {
+            return char.toLowerCase();
+        });
+        // Actualizar el valor del campo con el texto formateado
+        $(this).val(formattedColor);
+    });
+});
+
+$(document).ready(function () {
+        const rolUsuario = localStorage.getItem('rolUsuario'); // Obtener el rol del usuario desde el localStorage
+
+        if (rolUsuario !== 'Administrador') {
+            // Ocultar la opción "Usuarios" si el rol no es Administrador
+            $('nav ul li a[href="gestionEmpleados.html"]').parent().hide();
+        }
+    });
+
+    const nombreUsuario = localStorage.getItem('nombreUsuario');
+
+// Si no hay nombre de usuario, redirigir al index.html
+if (!nombreUsuario) {
+    window.location.href = 'index.html';
+} else {
+    // Si hay nombre de usuario, mostrarlo en el perfil
+    document.getElementById('profileName').textContent = nombreUsuario;
+}
+
+       // Manejar el cierre de sesión
+       document.getElementById('logout').addEventListener('click', function () {
+        // Limpiar todo el almacenamiento local
+        localStorage.clear();
+        // Redirigir al index.html
+        window.location.href = 'index.html';
+    });
+
+$(document).ready(function () {
+    // Validación de matrícula en tiempo real
+    $('#matriculaVehiculo').on('input', function () {
+        var matricula = $(this).val();
+        var formattedMatricula = matricula.toUpperCase();
+        $(this).val(formattedMatricula);
+        // Expresión regular para validar el formato de la matrícula
+        var regex = /^[A-Z]{3}-\d{4}$/;
+
+        // Validar si la matrícula tiene el formato correcto
+        if (regex.test(formattedMatricula)) {
+            // Si es válido, no hacer nada
+        } else {
+            // Si no es válido, puedes mostrar un mensaje de error o realizar alguna acción
+            console.log('Formato de matrícula inválido. Debe ser 3 letras mayúsculas seguidas de un guion y 4 números (ejemplo: AAA-1010)');
+        }
+    });
+});
+
+
+$('#mantenimientoForm').on('submit', function (e) {
+        e.preventDefault(); // Prevenir el comportamiento por defecto del formulario
+
+        // Obtener los datos del formulario
+        var formData = {
+            matricula_vehiculo: $('#matriculaVehiculo').val(),
+            kilometraje_actual: $('#kilometrajeActual').val(),
+            fecha_ingreso: $('#fechaIngreso').val(),
+            costo_estimado: $('#costoEstimado').val(),
+            fecha_finalizacion: $('#fechaFinalizacion').val(),
+            descripcion_mantenimiento: $('#descripcionMantenimiento').val(),
+            id_taller: $('#tallerResponsable').val(),
+            mantenimiento_basico: [],
+            revision_adicional: []
+        };
+
+        // Obtener los valores seleccionados de los checkboxes
+        $('input[name="mantenimientoBasico"]:checked').each(function () {
+            formData.mantenimiento_basico.push($(this).val());
+        });
+
+        $('input[name="revisionAdicional"]:checked').each(function () {
+            formData.revision_adicional.push($(this).val());
+        });
+        formData.mantenimiento_basico = $('input[name="mantenimientoBasico"]:checked').map(function () {
+    return $(this).val();
+}).get().join(','); // Convierte el arreglo en una cadena separada por comas
+
+formData.revision_adicional = $('input[name="revisionAdicional"]:checked').map(function () {
+    return $(this).val();
+}).get().join(','); // Convierte el arreglo en una cadena separada por comas
+
+        // Enviar los datos al backend mediante AJAX
+        $.ajax({
+            url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=registrarMantenimiento',
+            method: 'POST',
+            data: formData,
+            success: function (response) {
+    console.log(response); // Verifica la respuesta del servidor
+    if (response.success) {
+        alert('Mantenimiento registrado correctamente');
+        $('#modalMantenimiento').fadeOut(); // Cerrar el modal
+        $('#mantenimientoForm')[0].reset(); // Limpiar el formulario
+    } else {
+        alert('Mantenimiento registrado correctamente');
+        $('#modalMantenimiento').fadeOut(); // Cerrar el modal
+        $('#mantenimientoForm')[0].reset(); // Limpiar el formulario
+        cargarVehiculos();
+    }
+            },
+            error: function (error) {
+                console.error('Error al enviar los datos:', error);
+               
+            }
+        });
+    });
+        // Función para cargar vehículos desde la base de datos y mostrarlos en tarjetas
+function cargarVehiculos() {
+    $.ajax({
+        url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=mantenimiento',
+        method: 'GET',
+        dataType: 'json',
+        success: function (data) {
+            $('.vehiculos-container').empty(); // Limpiar la lista antes de agregar
+            if (data.length === 0) {
+                // Si no hay vehículos, mostrar el mensaje
+                $('.vehiculos-container').append('<p>No existen vehículos para el mantenimiento.</p>');
+            } else {
+                // Si hay vehículos, mostrarlos en tarjetas
+                data.forEach(function (vehiculo) {
+                    var imagenUrl = vehiculo.imagen_vehiculo ? `../fotosVehiculos/${vehiculo.imagen_vehiculo}` : '../fotosVehiculos/default.jpg';
+                    var card = `
+                        <div class="card" id="${vehiculo.matricula_vehiculo}">
+                            <img src="${imagenUrl}" alt="Imagen del Vehículo">
+                            <h3>${vehiculo.marca_vehiculo} ${vehiculo.modelo_vehiculo}</h3>
+                            <h4>Características: ${vehiculo.caracteristicas}</h4>
+                            <p>Marca: ${vehiculo.marca_vehiculo} | Modelo: ${vehiculo.modelo_vehiculo}</p>
+                            <p>Año: ${vehiculo.año_vehiculo} | Color: ${vehiculo.color_vehiculo}</p>
+                            <p>Transmisión: ${vehiculo.tipo_transmision} | Combustible: ${vehiculo.tipo_combustible}</p>
+                            <p>Precio: $${vehiculo.precio_vehiculo}</p>
+                            <div class="card-actions">
+                                <button class="edit-btn" data-id="${vehiculo.matricula_vehiculo}">Registrar Mantenimiento</button>
+                            </div>
+                        </div>
+                    `;
+                    $('.vehiculos-container').append(card);
+                });
+            }
+        },
+        error: function (error) {
+            console.error('Error al cargar los vehículos:', error);
+        }
+    });
+}
+    cargarVehiculos();
+  
+    $.ajax({
+        url: 'http://localhost/app-Alquiler-Autos/backend/apiAlquileresAdmin.php?accion=obtenerTalleres',
+        method: 'GET',
+        success: function(data) {
+            
+            data.forEach(function(talleres) {
+                $('#tallerResponsable').append(new Option(talleres.nombre_taller, talleres.id_taller));
+            });
+        },
+        error: function(error) {
+            console.error("Error al cargar tipos de vehículos:", error);
+        }
+    });
+
+});
+    </script>
+</body>
+</html>

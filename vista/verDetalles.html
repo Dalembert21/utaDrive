@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de Reserva - UTA DRIVE</title>
+    <link rel="stylesheet" href="../estilos/estilos.css">
+    <link rel="stylesheet" href="../estilos/detallesEstilos.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <a href="#">UTA DRIVE</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="listadoVehiculos.php">Vehículos</a></li>
+                <li><a href="sobreNosotros.html">Sobre Nosotros</a></li>
+                <li class="perfil-menu">
+                    <a href="#" id="perfilLink">Perfil</a>
+                    <ul class="submenu">
+                        <li><a href="../vista/login.html" id="login"><i class="fa-solid fa-user"></i> Iniciar Sesión</a></li>
+                        <li><a href="misReservas.html" id="misReservas" style="display: none;"><i class="fas fa-calendar-alt"></i> Mis Reservas</a></li>
+                        <li><a href="#" id="logout" style="display: none;"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="title-container">
+        <h2>Detalles de mi Reserva</h2>
+    </div>
+
+    <div class="reserva-details">
+        <div class="reserva-layout">
+            <div class="columna imagen-columna">
+                <img src="../fotosVehiculos/" alt="Imagen del Vehículo" class="imagen-vehiculo">
+            </div>
+
+            <div class="columna detalles-columna">
+                <h3>Datos del Vehículo</h3>
+                <p class="marca"><strong>Marca:</strong> </p>
+                <p class="modelo"><strong>Modelo:</strong> </p>
+                <p class="anio"><strong>Año:</strong> </p>
+                <p class="combustible"><strong>Tipo de Combustible:</strong> </p>
+                <p class="transmision"><strong>Transmisión:</strong> </p>
+                <p class="dias-reserva"><strong>Número de Días:</strong> </p>
+                <p><strong>Precio total:</strong> <span class="precio">USD</span></p>
+            </div>
+
+            <div class="columna detalles-columna">
+                <h3>Datos del Usuario</h3>
+                <p class="nombre"><strong>Nombre Completo:</strong> </p>
+                <p class="cedula"><strong>Cédula:</strong> </p>
+                <p class="telefono"><strong>Teléfono:</strong> </p>
+                <p class="correo"><strong>Correo Electrónico:</strong> </p>
+
+                <h3>Detalles de la Reserva</h3>
+                <p class="fecha-inicio"><strong>Fecha de Inicio:</strong> </p>
+                <p class="fecha-fin"><strong>Fecha de Fin:</strong> </p>
+                <p class="ubicacion-recogida"><strong>Ubicación de Recogida:</strong> </p>
+                <p class="ubicacion-devolucion"><strong>Ubicación de Devolución:</strong> </p>
+                <p class="estado"><strong>Estado de la Reserva:</strong> </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 UTA DRIVE. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const idReserva = urlParams.get('idReserva');
+            var nombreUsuario = localStorage.getItem('nombreUsuario');
+            var loginLink = document.getElementById('login');
+            var misReservasLink = document.getElementById('misReservas');
+            var logoutLink = document.getElementById('logout');
+
+            if (nombreUsuario) {
+                misReservasLink.style.display = 'inline';
+                logoutLink.style.display = 'inline';
+                loginLink.style.display = 'none';
+
+                var perfilMenu = document.querySelector('.perfil-menu > a');
+                perfilMenu.innerText = nombreUsuario;
+
+                if (window.location.pathname === '/vista/login.html') {
+                    window.location.href = '/index.html'; 
+                }
+            } else {
+                loginLink.style.display = 'inline';
+                misReservasLink.style.display = 'none';
+                logoutLink.style.display = 'none';
+            }
+
+            if (idReserva) {
+                fetch(`http://localhost/app-Alquiler-Autos/backend/apiDetalle.php?id=${idReserva}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            alert(data.error);
+                        } else {
+                            document.querySelector('.imagen-vehiculo').src = data.imagen_vehiculo;
+
+                            // Datos del vehículo
+                            document.querySelector('.marca').innerHTML += data.marca_vehiculo;
+                            document.querySelector('.modelo').innerHTML += data.modelo_vehiculo;
+                            document.querySelector('.anio').innerHTML += data.año_vehiculo;
+                            document.querySelector('.combustible').innerHTML += data.tipo_combustible;
+                            document.querySelector('.transmision').innerHTML += data.tipo_transmision;
+                            document.querySelector('.precio').innerHTML += data.precio_total + " USD";
+
+                            // Datos del usuario
+                            document.querySelector('.nombre').innerHTML += data.nombre_reservante;
+                            document.querySelector('.cedula').innerHTML += data.cedula_reservante;
+                            document.querySelector('.telefono').innerHTML += data.telefono_reservante;
+                            document.querySelector('.correo').innerHTML += data.correo_reservante;
+
+                            // Detalles de la reserva
+                            document.querySelector('.fecha-inicio').innerHTML += data.fecha_inicio;
+                            document.querySelector('.fecha-fin').innerHTML += data.fecha_fin;
+                            document.querySelector('.ubicacion-recogida').innerHTML += data.ubicacion_recogida;
+                            document.querySelector('.ubicacion-devolucion').innerHTML += data.ubicacion_devolucion;
+                            document.querySelector('.estado').innerHTML += data.estado_reserva;
+
+                            // Mostrar número de días y precio total
+                            document.querySelector('.dias-reserva').innerHTML = "<strong>Número de días:</strong> " + data.dias_reserva;
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            } else {
+                alert("No se encontró el ID de la reserva.");
+            }
+
+            document.getElementById('logout').addEventListener('click', function () {
+                localStorage.removeItem('nombreUsuario');
+                localStorage.removeItem('idUsuario');
+                window.location.replace('index.html');
+            });
+        });
+    </script>
+</body>
+</html>
